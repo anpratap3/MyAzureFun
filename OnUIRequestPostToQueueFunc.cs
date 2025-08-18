@@ -6,16 +6,16 @@ using Newtonsoft.Json;
 
 namespace MyAzureFun;
 
-public class PostToQueueFunc(ILogger<PostToQueueFunc> logger)
+public class OnUIRequestPostToQueueFunc(ILogger<OnUIRequestPostToQueueFunc> logger)
 {
-    private readonly ILogger<PostToQueueFunc> _logger = logger;
+    private readonly ILogger<OnUIRequestPostToQueueFunc> _logger = logger;
     /// <summary>
     /// Output binding : function will write to the queue post process using AzureWebJobsStorage conn string from local settings
     /// queue sales-request-queue will be created automatically even if it is not created on azure portal
     /// </summary>
     /// <param name="req"></param>
     /// <returns></returns>
-    [Function("PostToQueueFunc")]
+    [Function("OnUIRequestPostToQueueFunc")]
     [QueueOutput("sales-request-queue", Connection = "AzureWebJobsStorage")] 
     public async Task<SalesRequest> Run([HttpTrigger(AuthorizationLevel.Anonymous, "get", "post")] HttpRequest req)
     {
